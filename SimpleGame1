@@ -1,0 +1,37 @@
+#include <stdio.h>
+#include <stdlib.h>   // rand() 함수
+#include <time.h>     // time() 함수 (시드용)
+
+int main() {
+    srand((unsigned int)time(NULL));    // 시드(seed) 설정: 실행할 때마다 다른 난수 생성
+
+    int r = rand() % 100 + 1;   // 1 ~ 100    int answer;
+    int answer;
+    int i = 0;
+
+    printf("1~100까지의 숫자중에 랜덤으로 하나의 숫자가 정해져요.\n10번의 기회안에 맞추면 됩니다.\n");
+    printf("숫자가 정해졌습니다!\n");
+
+
+    while (i < 10) { // you can get 10 times attempt
+        printf("------%d번째 시도------\n", i + 1); // this is represent what time did you attempt
+        printf("숫자를 입력하세요: ");
+        scanf_s("%d", &answer);
+
+        if (answer > r) { // if answer is more then random number print this string
+            printf("숫자가 더 작습니다.\n");
+        }
+        else if (answer < r) { // if answer is lower then random number print this string
+            printf("숫자가 더 큽니다.\n");
+        }
+        else if (answer == r) { // if answer is same with random number this code is break and print this string
+            printf("축하합니다!! 🎉🎉정답이 맞습니다! %d번 만에 맞췄어요\n", i);
+            return 0;
+        }
+        printf("다시 시도해 보세요.\n");
+        i += 1;
+    }
+    printf("아쉽지만 정답을 못 맞췄네요. 정답은 %d입니다.\n", r);
+    printf("게임을 종료합니다.\n");
+    return 0;
+}
